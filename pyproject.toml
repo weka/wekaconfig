@@ -12,7 +12,8 @@ dependencies = [
     "psutil>=7",
     "python-dateutil~=2.8.2",
     "sortedcontainers",
-    "wekalib",
+    "urllib3>=2.8.0",
+    "wekalib @ https://github.com/weka/wekalib/releases/download/v1.5.2/wekalib-1.5.2-py3-none-any.whl",
     "wekapyutils>=1.0.5",
     "wekatui @ https://github.com/weka/wekatui/releases/download/v0.1.4/wekatui-0.1.4-py3-none-any.whl",
 ]
