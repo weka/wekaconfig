@@ -9,11 +9,16 @@ import wekatui
 
 log = getLogger(__name__)
 
-from widgets import UsableCoresWidget, ComputeCoresWidget, FeCoresWidget, DrivesCoresWidget, \
-    NameWidget, DataWidget, ParityWidget, WekaTitleFixedText, MemoryWidget, Networks, Hosts, \
-    SparesWidget, BiasWidget, OptionsWidget
-
-from logic import Cores
+if __package__:
+    from .widgets import UsableCoresWidget, ComputeCoresWidget, FeCoresWidget, DrivesCoresWidget, \
+        NameWidget, DataWidget, ParityWidget, WekaTitleFixedText, MemoryWidget, Networks, Hosts, \
+        SparesWidget, BiasWidget, OptionsWidget
+    from .logic import Cores
+else:
+    from widgets import UsableCoresWidget, ComputeCoresWidget, FeCoresWidget, DrivesCoresWidget, \
+        NameWidget, DataWidget, ParityWidget, WekaTitleFixedText, MemoryWidget, Networks, Hosts, \
+        SparesWidget, BiasWidget, OptionsWidget
+    from logic import Cores
 
 movement_help = """Cursor movement:
     arrow keys: up, down, left, right - move between and within fields
