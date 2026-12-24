@@ -5,12 +5,19 @@ import curses
 import sys
 from logging import getLogger
 
-from weka import shutdown_curses
+if __package__:
+    from .weka import shutdown_curses
+else:
+    from weka import shutdown_curses
 
 log = getLogger(__name__)
 
 import wekatui
-from forms import SelectHostsForm, SelectCoresForm
+
+if __package__:
+    from .forms import SelectHostsForm, SelectCoresForm
+else:
+    from forms import SelectHostsForm, SelectCoresForm
 
 
 class WekaTheme(wekatui.ThemeManager):

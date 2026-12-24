@@ -1,8 +1,8 @@
-wekatui
+wekatui @ https://github.com/weka/wekatui/releases/download/v0.1.4/wekatui-0.1.4-py3-none-any.whl
 wekalib
 python-dateutil~=2.8.2
 urllib3~=1.26.8
 wekapyutils>=1.0.5
 pyinstaller
-netifaces
+psutil
 sortedcontainers

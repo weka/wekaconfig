@@ -1,6 +1,8 @@
 ################################################################################################
 # Main
 ################################################################################################
+from __future__ import annotations
+
 import argparse
 import logging
 import os
@@ -8,14 +10,19 @@ import sys
 
 from wekapyutils.wekalogging import configure_logging, register_module, DEFAULT
 
-from apps import WekaConfigApp
-from output import WekaCluster
-from weka import scan_hosts
+if __package__:
+    from .apps import WekaConfigApp
+    from .output import WekaCluster
+    from .weka import scan_hosts
+else:
+    from apps import WekaConfigApp
+    from output import WekaCluster
+    from weka import scan_hosts
 
 # get root logger
 log = logging.getLogger()
 
-if __name__ == '__main__':
+def main(argv: list[str] | None = None) -> int | None:
     progname = sys.argv[0]
     parser = argparse.ArgumentParser(description="Weka Cluster Configurator")
     parser.add_argument("hosts", type=str, nargs="*",
@@ -26,7 +33,7 @@ if __name__ == '__main__':
                         help="skip checking for gateways")
     parser.add_argument("--version", dest="version", default=False, action="store_true",
                         help="Display version number")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if args.version:
         print(f"{progname} version 2025.05.07")
@@ -72,10 +79,7 @@ if __name__ == '__main__':
     summary_log.addHandler(logfile_handler)
     summary_log.propagate = False
 
-    try:
-        wd = sys._MEIPASS  # for PyInstaller - this is the temp dir where we are unpacked
-    except AttributeError:
-        wd = os.path.dirname(progname)
+    wd = os.path.dirname(os.path.abspath(__file__))
 
     # hack for broken definition of xterm-256color
     os.environ["TERM"] = "xterm-256color"
@@ -105,3 +109,7 @@ if __name__ == '__main__':
         fo = open("config.sh", "w")
         cluster.cluster_config(fo)
         os.chmod("config.sh", 0o755)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
